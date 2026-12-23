@@ -1,0 +1,71 @@
+/* 2-web-dashboard/css/tokens.css — ชุดสี Light (#FAF9F6 + #7C3AED) และ Dark Mode */
+:root,
+[data-theme="light"] {
+    --bg: #faf9f6;
+    --surface: #ffffff;
+    --surface-2: #f3f1ec;
+    --surface-tint: rgba(124, 58, 237, 0.06);
+    --text: #121214;
+    --text-muted: #5c5b61;
+    --border: #e4e2dc;
+    --border-strong: #cbc8bf;
+    --accent: #7c3aed;
+    --accent-hover: #6d28d9;
+    --accent-fg: #ffffff;
+    --accent-soft: rgba(124, 58, 237, 0.11);
+    --nav-bg: rgba(250, 249, 246, 0.92);
+    --input-bg: #ffffff;
+
+    --band-bg: #131217;
+    --band-surface: #1c1b23;
+    --band-text: #faf9f6;
+    --band-muted: #9f9ca8;
+    --band-border: #2e2c38;
+    --band-accent: #7c3aed;
+    --band-accent-fg: #ffffff;
+    --band-code: #a78bfa;
+
+    --urg-red: #dc2626;
+    --urg-red-soft: rgba(220, 38, 38, 0.1);
+    --urg-yellow: #d97706;
+    --urg-yellow-soft: rgba(217, 119, 6, 0.12);
+    --exam-blue: #2563eb;
+    --exam-blue-soft: rgba(37, 99, 235, 0.1);
+    --ok-green: #16a34a;
+    --ok-green-soft: rgba(22, 163, 74, 0.12);
+}
+
+[data-theme="dark"] {
+    --bg: #0a0a0a;
+    --surface: #131315;
+    --surface-2: #1a1a1e;
+    --surface-tint: rgba(183, 255, 0, 0.06);
+    --text: #f1f1ef;
+    --text-muted: #8d8d8a;
+    --border: #242424;
+    --border-strong: #36363a;
+    --accent: #b7ff00;
+    --accent-hover: #a5e600;
+    --accent-fg: #0a0a0a;
+    --accent-soft: rgba(183, 255, 0, 0.14);
+    --nav-bg: rgba(19, 19, 21, 0.92);
+    --input-bg: rgba(255, 255, 255, 0.06);
+
+    --band-bg: #16151c;
+    --band-surface: #1f1e27;
+    --band-text: #f1f1ef;
+    --band-muted: #9f9ca8;
+    --band-border: #32303d;
+    --band-accent: #b7ff00;
+    --band-accent-fg: #0a0a0a;
+    --band-code: #b7ff00;
+
+    --urg-red: #f87171;
+    --urg-red-soft: rgba(248, 113, 113, 0.15);
+    --urg-yellow: #fbbf24;
+    --urg-yellow-soft: rgba(251, 191, 36, 0.15);
+    --exam-blue: #60a5fa;
+    --exam-blue-soft: rgba(96, 165, 250, 0.15);
+    --ok-green: #4ade80;
+    --ok-green-soft: rgba(74, 222, 128, 0.15);
+}

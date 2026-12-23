@@ -1,0 +1,18 @@
+{
+    "name": "mycoursesync",
+    "version": "2.3.0",
+    "type": "module",
+    "scripts": {
+        "api": "node back-end/server.js",
+        "bot": "node discord-bot/index.js",
+        "command": "node discord-bot/command.js"
+    },
+    "dependencies": {
+        "better-sqlite3": "^13.2.0",
+        "discord.js": "^14.16.3",
+        "dotenv": "^16.4.7",
+        "express": "^4.21.2",
+        "express-rate-limit": "^7.5.0",
+        "helmet": "^8.0.0"
+    }
+}

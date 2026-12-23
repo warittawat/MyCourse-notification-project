@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="th" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MyCourseSync — Web Dashboard &amp; Discord Bot Hub</title>
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+</head>
+<body>
+
+  <!-- แถบเมนูทรงแคปซูลด้านบน -->
+  <div class="top-nav-wrap">
+    <nav class="top-nav" aria-label="เมนูหลัก">
+      <a href="#" class="brand">
+        <span class="brand-dot"></span>
+        <span>MyCourseSync</span>
+      </a>
+      <div class="nav-links">
+        <a href="#dashboard">แดชบอร์ด &amp; ปฏิทิน</a>
+        <a href="#discord-hub">ตั้งค่าช่อง Discord</a>
+        <a href="#mycourse-sync">ตั้งค่า .ics</a>
+      </div>
+      <div class="nav-actions">
+        <span class="user-pill is-hidden" id="userBadge"></span>
+        <button class="theme-toggle" id="themeToggle" type="button">☀️ โหมดสว่าง</button>
+        <button class="btn-primary btn-sm" id="navSyncBtn" type="button">🔄 ซิงก์ .ics</button>
+      </div>
+    </nav>
+  </div>
+
+  <!-- หัวข้อหลัก & การ์ดสรุป KPI 4 ช่อง -->
+  <div class="container">
+    <header class="workspace-header">
+      <div>
+        <div class="eyebrow">● PERSONAL ACADEMIC WORKSPACE • ASIA/BANGKOK (UTC+7)</div>
+        <h1 class="display-title">ตารางงานส่งและสอบทั้งหมด</h1>
+      </div>
+      <div class="header-actions">
+        <span class="sync-status-badge">
+          <span class="status-dot-ok">●</span>
+          <span id="syncLabel">กำลังเชื่อมต่อ...</span>
+        </span>
+        <a href="#discord-hub" class="btn-ghost">🔔 ตั้งค่าช่อง Discord</a>
+      </div>
+    </header>
+
+    <section class="kpi-strip" aria-label="สรุปภาพรวมงาน">
+      <div class="kpi-box">
+        <div class="kpi-label">งานค้างทั้งหมด</div>
+        <div class="kpi-num kpi-accent" id="kpiPending">0 รายการ</div>
+      </div>
+      <div class="kpi-box">
+        <div class="kpi-label">ด่วนภายใน 24 ชม.</div>
+        <div class="kpi-num kpi-urgent" id="kpiUrgent">0 รายการ</div>
+      </div>
+      <div class="kpi-box">
+        <div class="kpi-label">Quiz / สอบ สัปดาห์นี้</div>
+        <div class="kpi-num" id="kpiExams">0 รายการ</div>
+      </div>
+      <div class="kpi-box">
+        <div class="kpi-label">ทำเสร็จแล้ว</div>
+        <div class="kpi-num kpi-done" id="kpiDone">0 รายการ</div>
+      </div>
+    </section>
+
+    <!-- พื้นที่ทำงานหลัก 3 โซน -->
+    <main id="dashboard" class="dashboard-stage">
+      <div class="window-shell">
+        <div class="window-bar">
+          <div class="window-brand">
+            <div class="win-dots"><span></span><span></span><span></span></div>
+            <strong class="window-title">MyCourse Deadlines &amp; Calendar</strong>
+          </div>
+          <div class="course-filter-group">
+            <label for="courseFilter" class="filter-label">กรองรายวิชา:</label>
+            <select id="courseFilter" class="control-input select-pill">
+              <option value="all">ทุกวิชาใน MyCourse</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="window-body">
+          <!-- คอลัมน์ซ้าย: โซน 1 (ปฏิทิน) + โซน 2 (รายการงานคร่าวๆ) -->
+          <div class="left-stack">
+
+            <section class="zone-card" aria-label="ตารางปฏิทิน">
+              <div class="cal-header">
+                <strong class="cal-month-title" id="calMonthTitle">🗓️ ตารางปฏิทิน</strong>
+                <div class="cal-nav-group">
+                  <button class="btn-ghost btn-xs" id="prevMonthBtn" type="button">◀ เดือนก่อน</button>
+                  <button class="btn-ghost btn-xs" id="todayMonthBtn" type="button">เดือนนี้</button>
+                  <button class="btn-ghost btn-xs" id="nextMonthBtn" type="button">เดือนถัดไป ▶</button>
+                </div>
+              </div>
+
+              <div class="cal-legend">
+                <span><i class="legend-dot dot-urgent"></i>📝 งานส่งด่วน</span>
+                <span><i class="legend-dot dot-quiz"></i>❓ Quiz</span>
+                <span><i class="legend-dot dot-normal"></i>📝 งานส่งทั่วไป</span>
+                <span><i class="legend-dot dot-exam"></i>🎓 สอบ</span>
+                <span class="cal-hint">* คลิกวันที่เพื่อกรองรายการด้านล่าง</span>
+              </div>
+
+              <div class="cal-grid-wrap">
+                <div class="cal-weekdays">
+                  <div>จ.</div><div>อ.</div><div>พ.</div><div>พฤ.</div><div>ศ.</div><div>ส.</div><div>อา.</div>
+                </div>
+                <div class="cal-days" id="calDaysGrid"></div>
+              </div>
+            </section>
+
+            <section class="zone-card" aria-label="รายการที่ต้องทำคร่าวๆ">
+              <div class="todo-header-row">
+                <div class="todo-title-group">
+                  <strong class="section-heading" id="todoSectionTitle">📋 รายการที่ต้องทำคร่าวๆ</strong>
+                  <button class="btn-ghost btn-xs is-hidden" id="resetDateFilterBtn" type="button">แสดงทุกวัน ✕</button>
+                </div>
+                <div class="filter-pills" id="typeFilters">
+                  <button class="filter-pill active" data-type="all" type="button">ทั้งหมด</button>
+                  <button class="filter-pill" data-type="assignment" type="button">📝 งานส่ง</button>
+                  <button class="filter-pill" data-type="quiz" type="button">❓ Quiz</button>
+                  <button class="filter-pill" data-type="exam" type="button">🎓 สอบ</button>
+                </div>
+              </div>
+              <div class="task-stack" id="taskList"></div>
+            </section>
+
+          </div>
+
+          <!-- โซน 3: แถบด้านขวา -->
+          <aside class="right-stack">
+            <div class="side-panel">
+              <strong class="panel-title">➕ เพิ่มงานด่วน (Manual)</strong>
+              <p class="panel-desc">เพิ่มงานลงปฏิทินส่วนตัวของคุณพร้อมซิงก์ Discord Bot</p>
+              <form id="manualAddForm" class="stack-form">
+                <input id="addCourse" class="control-input" type="text" placeholder="รหัสวิชา เช่น CS101" maxlength="30" required />
+                <input id="addTitle" class="control-input" type="text" placeholder="ชื่องาน เช่น ส่งรายงานกลุ่ม..." maxlength="150" required />
+                <div class="form-row-2">
+                  <select id="addType" class="control-input">
+                    <option value="assignment">📝 งานส่ง</option>
+                    <option value="quiz">❓ Quiz</option>
+                    <option value="exam">🎓 สอบ</option>
+                  </select>
+                  <input id="addDateInput" class="control-input" type="date" required />
+                </div>
+                <button class="btn-primary btn-full" type="submit">เพิ่มลงปฏิทิน &amp; ซิงก์บอท</button>
+              </form>
+            </div>
+
+            <div id="mycourse-sync" class="side-panel">
+              <div class="panel-header-row">
+                <strong class="panel-title">🗓️ ปฏิทิน Moodle (.ics) ของฉัน</strong>
+                <span class="chip chip-purple" id="icalStatusChip">ยังไม่เชื่อมต่อ</span>
+              </div>
+              <p class="panel-desc">
+                วางลิงก์ Export Calendar จาก Moodle ของคุณเอง (เข้ารหัสเก็บฝั่งเซิร์ฟเวอร์และซิงก์อัตโนมัติทุก 3 ชม.)
+              </p>
+
+              <form id="icalForm" class="stack-form">
+                <input id="icalUrlInput" class="control-input" type="password" placeholder="https://moodle.../calendar/export_execute.php?..." required autocomplete="off" />
+                <button class="btn-ghost btn-full" type="submit">💾 บันทึกลิงก์ .ics &amp; ทดสอบดึงข้อมูล</button>
+              </form>
+
+              <div>
+                <div class="field-label">รายวิชาที่ตรวจพบ:</div>
+                <div class="course-badges" id="courseBadges"></div>
+              </div>
+              <button class="btn-primary btn-full" id="sideSyncBtn" type="button">🔄 ดึงข้อมูล .ics ทันที</button>
+              <button class="btn-ghost btn-full" id="logoutBtn" type="button">🔒 ออกจากระบบ</button>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- โซน 4: ตั้งค่าช่อง Discord จากหน้าเว็บโดยตรง (ไม่มี QR / ไม่มีลิงก์เซิร์ฟเวอร์) -->
+  <section id="discord-hub" class="discord-band">
+    <div class="container">
+      <div class="discord-grid">
+        <div>
+          <div class="eyebrow band-eyebrow">● DISCORD BOT COMPANION</div>
+          <h2 class="display-title">เลือกช่องแจ้งเตือน Discord จากหน้าเว็บได้ทันที</h2>
+          <p class="band-desc">
+            เชื่อมบัญชีด้วยคำสั่ง <code>/link</code> แล้วระบุ <strong>Channel ID</strong> ของช่องที่ต้องการให้บอทส่งแจ้งเตือนล่วงหน้า <strong>24 ชม.</strong> และ <strong>3 ชม.</strong> (เว้นว่างไว้จะส่งเข้า DM ส่วนตัว):
+          </p>
+          <div class="cmd-grid">
+            <button class="cmd-card" data-copy-cmd="/due" type="button">
+              <div class="cmd-code">/due</div>
+              <div class="cmd-desc">ดูรายการงานและสอบที่ใกล้ถึงของคุณ</div>
+            </button>
+            <button class="cmd-card" data-copy-cmd="/week" type="button">
+              <div class="cmd-code">/week</div>
+              <div class="cmd-desc">ภาพรวมรายสัปดาห์ (7 วันข้างหน้า)</div>
+            </button>
+            <button class="cmd-card" data-copy-cmd="/exams" type="button">
+              <div class="cmd-code">/exams</div>
+              <div class="cmd-desc">กรองเฉพาะรายการ Quiz และ สอบ</div>
+            </button>
+            <button class="cmd-card" data-copy-cmd="/refresh" type="button">
+              <div class="cmd-code">/refresh</div>
+              <div class="cmd-desc">สั่งดึงปฏิทิน .ics ของคุณทันที</div>
+            </button>
+          </div>
+        </div>
+
+        <div class="bot-action-card">
+          <div class="bot-status-row">
+            <span class="bot-status-online" id="discordLinkStatus">● สถานะการเชื่อมบัญชี: ยังไม่ได้เชื่อม</span>
+            <span class="band-mode-badge" id="discordModeBadge">ปลายทาง: DM ส่วนตัว</span>
+          </div>
+
+          <button class="band-btn-primary" id="genLinkCodeBtn" type="button">🔑 1. ขอรหัสเชื่อมบัญชี Discord (/link)</button>
+          <div class="link-code-box is-hidden" id="linkCodeBox">
+            <span class="link-code-label">นำไปพิมพ์ใน Discord:</span>
+            <code class="link-code-text" id="linkCodeText"></code>
+            <button class="band-btn-ghost btn-auto-sm" id="copyLinkCmdBtn" type="button">คัดลอก</button>
+          </div>
+
+          <form id="discordChannelForm" class="channel-config-box">
+            <label for="discordChannelInput" class="channel-label">2. ช่อง Discord ที่ต้องการให้บอทส่งแจ้งเตือน</label>
+            <input
+              id="discordChannelInput"
+              class="control-input band-input"
+              type="text"
+              inputmode="numeric"
+              pattern="\d{17,22}"
+              placeholder="ใส่ Channel ID 17–22 หลัก (เว้นว่าง = DM ส่วนตัว)"
+              autocomplete="off"
+            />
+            <p class="channel-hint">
+              วิธีดู ID: เปิด Developer Mode ใน Discord → คลิกขวาช่องที่ต้องการ → Copy Channel ID (บอทต้องอยู่ในเซิร์ฟเวอร์นั้นแล้ว)
+            </p>
+            <div class="channel-btn-row">
+              <button class="band-btn-primary btn-flex" type="submit">💾 บันทึกช่องแจ้งเตือน</button>
+              <button class="band-btn-ghost btn-flex" id="testDiscordBtn" type="button">🔔 ทดสอบส่งข้อความ</button>
+            </div>
+            <button class="band-btn-ghost btn-auto-sm" id="useDmBtn" type="button">↩️ เปลี่ยนกลับเป็นส่งเข้า DM ส่วนตัว</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="container">
+    <div class="footer-row">
+      <div>© 2026 MyCourseSync • Multi-User Moodle iCalendar (.ics) &amp; Discord Bot</div>
+      <div>Security: แยกสิทธิ์รายบัญชี (กัน IDOR) • ตรวจสิทธิ์ช่องก่อนส่ง • เข้ารหัส .ics AES-256-GCM</div>
+    </div>
+  </footer>
+
+  <!-- หน้าต่างล็อกอิน / สมัครสมาชิก -->
+  <div id="authOverlay" class="login-overlay is-hidden">
+    <div class="login-box">
+      <div class="auth-tabs">
+        <button class="auth-tab active" id="tabLogin" type="button">เข้าสู่ระบบ</button>
+        <button class="auth-tab" id="tabRegister" type="button">สมัครสมาชิก</button>
+      </div>
+
+      <form id="loginForm" class="stack-form">
+        <strong class="login-title">🔒 เข้าสู่ระบบ MyCourseSync</strong>
+        <input id="loginUsername" class="control-input" type="text" placeholder="ชื่อผู้ใช้ (username)" required autocomplete="username" />
+        <input id="loginPassword" class="control-input" type="password" placeholder="รหัสผ่าน" required autocomplete="current-password" />
+        <button class="btn-primary btn-full" type="submit">เข้าสู่ระบบ</button>
+      </form>
+
+      <form id="registerForm" class="stack-form is-hidden">
+        <strong class="login-title">✨ สร้างบัญชีใหม่ (สำหรับเพื่อน)</strong>
+        <input id="regUsername" class="control-input" type="text" placeholder="ชื่อผู้ใช้ (a-z, 0-9, 3–24 ตัว)" minlength="3" maxlength="24" required autocomplete="username" />
+        <input id="regPassword" class="control-input" type="password" placeholder="รหัสผ่าน (อย่างน้อย 10 ตัวอักษร)" minlength="10" required autocomplete="new-password" />
+        <button class="btn-primary btn-full" type="submit">สมัครสมาชิก</button>
+      </form>
+
+      <div id="authError" class="login-error"></div>
+    </div>
+  </div>
+
+  <div class="toast is-hidden" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/api.js"></script>
+  <script src="js/calendar.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

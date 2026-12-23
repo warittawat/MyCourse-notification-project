@@ -89,14 +89,13 @@ npm run command
 1. เปิดลิงก์เว็บไซต์: `<URL_เว็บของคุณ>`
 2. สมัครสมาชิกหรือเข้าสู่ระบบ
 3. นำลิงก์ **Moodle iCalendar (`.ics`)** ของตัวเองมาวาง บันทึก และกดซิงก์
-    3.1 <img width="271" height="55" alt="image" src="https://github.com/user-attachments/assets/3cf71179-3498-418c-9bbd-9601faafd4ab" />
-    3.2 <img width="73" height="26" alt="image" src="https://github.com/user-attachments/assets/dbdf5d9a-1cad-482d-bcb3-bddbf85679a9" />
-    3.3 <img width="249" height="233" alt="image" src="https://github.com/user-attachments/assets/4d64b13d-f574-4029-9e1b-31ec98e18182" />
+- <img width="271" height="55" alt="image" src="https://github.com/user-attachments/assets/3cf71179-3498-418c-9bbd-9601faafd4ab" />
+- <img width="73" height="26" alt="image" src="https://github.com/user-attachments/assets/dbdf5d9a-1cad-482d-bcb3-bddbf85679a9" />
+- <img width="249" height="233" alt="image" src="https://github.com/user-attachments/assets/4d64b13d-f574-4029-9e1b-31ec98e18182" />
 4. กดขอรหัสเชื่อมบัญชี Discord บนหน้าเว็บ แล้วนำคำสั่ง `/link` พร้อมรหัสที่ได้ไปพิมพ์ใน Discord
-    4.1 <img width="394" height="41" alt="image" src="https://github.com/user-attachments/assets/d03b210a-64e2-4cc2-adf8-d9910d8f4545" />
-    4.2 <img width="158" height="31" alt="image" src="https://github.com/user-attachments/assets/99c02237-d199-4456-889c-c649d68adf93" />
-
-6. เลือกช่องทางรับแจ้งเตือน:
+- <img width="394" height="41" alt="image" src="https://github.com/user-attachments/assets/d03b210a-64e2-4cc2-adf8-d9910d8f4545" />
+- <img width="158" height="31" alt="image" src="https://github.com/user-attachments/assets/99c02237-d199-4456-889c-c649d68adf93" />
+5. เลือกช่องทางรับแจ้งเตือน:
    - **ช่องในเซิร์ฟเวอร์:** เปิด Developer Mode ใน Discord → คลิกขวาที่ช่อง → Copy Channel ID มาวางบนเว็บแล้วบันทึก
    - **แชทส่วนตัว (DM):** เว้นช่อง Channel ID ว่างไว้ *(ต้องอยู่ในเซิร์ฟเวอร์เดียวกับบอทอย่างน้อย 1 เซิร์ฟเวอร์เพื่อให้บอทส่ง DM ได้)*
-7. กดปุ่มทดสอบส่งข้อความบนหน้าเว็บเพื่อยืนยันว่าใช้งานได้
+6. กดปุ่มทดสอบส่งข้อความบนหน้าเว็บเพื่อยืนยันว่าใช้งานได้
